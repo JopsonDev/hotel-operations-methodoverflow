@@ -1,6 +1,8 @@
 package com.pluralsight;
 
+import java.time.Duration;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.Scanner;
 
@@ -44,17 +46,26 @@ public class Employee {
         return scanner.nextInt();
     }
 
-    public int punchOut(Scanner scanner){
+    public double punchOut(Scanner scanner){
         System.out.print("Punch Out Time (24:00): ");
-        return scanner.nextInt();
+        int punchOut = scanner.nextInt();
+        int punchIn = punchIn(scanner);
+        if (punchIn >= punchOut){
+            punchOut += 24;
+        }
+        return hoursWorked = punchOut - punchIn;
     }
-    public LocalTime punchIn(){
-        return LocalTime.now();
+    public LocalDateTime punchIn(){
+        return LocalDateTime.now();
     }
 
-    public LocalTime punchOut(){
-        return LocalTime.now();
+    public LocalDateTime punchOut(){
+        return LocalDateTime.now();
     }
+
+/*    public void punchTimeCard(){
+        hoursWorked = Double.parseDouble(String.valueOf(Duration.between(punchIn(), punchOut())));
+    }*/
 
     public void punchTimeCard(Scanner scanner){
         System.out.print("Punch In Time (10 for 10:00am): ");
